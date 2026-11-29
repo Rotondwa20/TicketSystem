@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets | TicketDesk</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">TD</span> TicketDesk</a>
+        <nav><a href="dashboard.html">Overview</a><a class="active" href="tickets.html">Tickets</a><a
+                href="customers.html">Customers</a><a href="users.html">Users & agents</a></nav>
+        <button class="btn ghost full logout-btn" data-logout>Log out</button>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">SUPPORT WORKSPACE</p>
+                <h1>Tickets</h1>
+                <p class="muted">Create tickets and look up existing requests.</p></div>
+        </header>
+        <div class="two-column">
+            <section class="panel">
+                <div class="section-heading"><h2>Create a ticket</h2></div>
+                <form id="ticketForm">
+                    <label>Ticket title<input name="ticketTitle" required
+                                              placeholder="e.g. Cannot access account"></label><label>Description<textarea
+                        name="ticketDescription" rows="3" required></textarea></label>
+                    <div class="form-grid"><label>Status<select name="ticketStatus" required>
+                        <option value="OPEN">OPEN</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="CLOSED">CLOSED</option>
+                    </select></label><label>Priority<select name="ticketPriority" required>
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                    </select></label></div>
+                    <label>Category<select name="ticketCategory" id="ticketCategory" required>
+                        <option value="">Select category</option>
+                    </select></label>
+                    <label>Assign to agent<select name="userId" id="agentSelect" required>
+                        <option value="">Loading agents...</option>
+                    </select></label>
+                    <label>Customer ID<input name="customerId" required placeholder="Customer UUID"></label>
+                    <div id="ticketMessage" class="message" role="status"></div>
+                    <button class="btn primary" type="submit">Create ticket</button>
+                </form>
+            </section>
+            <section class="panel">
+                <div class="section-heading"><h2>Find a ticket</h2></div>
+                <form id="ticketLookup"><label>Search by reference number<input type="number" name="reference" min="1"
+                                                                                placeholder="e.g. 123456"></label>
+                    <button class="btn secondary full" type="submit">Find by reference</button>
+                </form>
+                <div class="divider-text">OR</div>
+                <form id="ticketIdLookup"><label>Search by ticket UUID<input name="ticketId" required
+                                                                             placeholder="Ticket UUID"></label>
+                    <button class="btn secondary full" type="submit">Find by ID</button>
+                </form>
+                <div id="lookupResult" class="result-card muted">Search results will appear here.</div>
+            </section>
+        </div>
+        <section class="panel">
+            <div class="section-heading">
+                <div><h2>Ticket list</h2>
+                    <p class="muted">Requires a GET /api/tickets endpoint in your backend.</p></div>
+                <button class="btn secondary" id="refreshTickets">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Assigned agent</th>
+                    </tr>
+                    </thead>
+                    <tbody id="ticketRows">
+                    <tr>
+                        <td colspan="5" class="muted">Loading tickets…</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tickets.js"></script>
+</body>
+</html>

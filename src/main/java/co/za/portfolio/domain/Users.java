@@ -21,7 +21,6 @@ public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID userID;
-
     private String firstName;
     private String lastName;
     private String email;
@@ -52,4 +51,6 @@ public class Users {
     public void setUserRoles(UsersRoles userRoles) {
         this.userRoles = userRoles;
     }
+
+
 }

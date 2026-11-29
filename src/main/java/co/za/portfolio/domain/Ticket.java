@@ -1,3 +1,4 @@
+
 package co.za.portfolio.domain;
 
 import jakarta.persistence.*;
@@ -11,9 +12,9 @@ import java.util.UUID;
 
 @Builder
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Getter
-@AllArgsConstructor
 public class Ticket {
 
     @Id
@@ -26,17 +27,24 @@ public class Ticket {
     private LocalDateTime ticketCreatedDate;
     private LocalDateTime ticketUpdatedDate;
 
+    @Enumerated(EnumType.STRING)
     private TicketStatus ticketStatus;
+
+    @Enumerated(EnumType.STRING)
     private Priority ticketPriority;
 
+    @Enumerated(EnumType.STRING)
     private Catergory ticketCategory;
 
-@ManyToOne
-@JoinColumn(name = "customer_id")
+    @Column(unique = true, nullable = false)
+    private int ticketReference;
+
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
     private Customer customer;
 
-@ManyToOne
-@JoinColumn(name = "user_id")
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private Users user;
 
     public void setTicketTitle(String ticketTitle) {
@@ -65,5 +73,9 @@ public class Ticket {
 
     public void setUser(Users user) {
         this.user = user;
+    }
+
+    public void setTicketReference(int ticketReference) {
+        this.ticketReference = ticketReference;
     }
 }

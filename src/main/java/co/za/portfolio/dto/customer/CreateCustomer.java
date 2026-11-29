@@ -1,15 +1,14 @@
 package co.za.portfolio.dto.customer;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @NoArgsConstructor
-public class UpdateCustomerRequest {
+public class CreateCustomer {
 
         private String name;
         private String email;
         private String phoneNumber;
-}
+
+    }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | TicketDesk</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+    <section class="auth-intro"><a class="brand" href="index.html"><span class="brand-mark">TD</span> TicketDesk</a>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Your support workspace awaits.</h1>
+        <p>Sign in to view tickets and manage your support operations.</p></section>
+    <section class="auth-card"><a class="back-link" href="index.html">← Home</a>
+        <h2>Log in</h2>
+        <p class="muted">Enter your account details.</p>
+        <form id="loginForm"><label>Email address<input type="email" name="email" required autocomplete="email"
+                                                        placeholder="you@example.com"></label>
+            <label>Password<input type="password" name="password" required autocomplete="current-password"
+                                  placeholder="Your password"></label>
+            <div id="formMessage" class="message" role="status"></div>
+            <button class="btn primary full" type="submit">Log in</button>
+        </form>
+        <p class="small muted">Don't have an account? <a href="signup.html">Sign up</a></p>
+    </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

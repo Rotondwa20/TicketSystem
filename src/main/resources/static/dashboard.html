@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TicketDesk</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">TD</span> TicketDesk</a>
+        <nav><a class="active" href="dashboard.html">Overview</a><a href="tickets.html">Tickets</a><a
+                href="customers.html">Customers</a><a href="users.html">Users & agents</a></nav>
+        <button class="btn ghost full logout-btn" data-logout>Log out</button>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">WORKSPACE</p>
+                <h1>Overview</h1></div>
+            <span class="user-chip" id="currentUser">Signed in</span></header>
+        <section class="welcome-panel">
+            <div><p class="eyebrow">TICKET MANAGEMENT</p>
+                <h2>Good to have you here.</h2>
+                <p class="muted">A quick view of your support workspace.</p></div>
+            <a class="btn primary" href="tickets.html">Manage tickets</a></section>
+        <section class="stats-grid">
+            <article class="stat-card"><span class="muted">Tickets</span><strong id="ticketCount">—</strong><small>All
+                tickets</small></article>
+            <article class="stat-card"><span class="muted">Customers</span><strong id="customerCount">—</strong><small>Registered
+                customers</small></article>
+            <article class="stat-card"><span class="muted">Users</span><strong id="userCount">—</strong><small>Agents
+                and users</small></article>
+        </section>
+        <section class="panel">
+            <div class="section-heading">
+                <div><h2>Quick actions</h2>
+                    <p class="muted">Go directly to a workspace area.</p></div>
+            </div>
+            <div class="quick-grid"><a class="quick-card" href="tickets.html"><b>Manage tickets</b><span>Create, find and assign support tickets →</span></a><a
+                    class="quick-card" href="customers.html"><b>Manage customers</b><span>Add customers and update their details →</span></a><a
+                    class="quick-card" href="users.html"><b>Manage users</b><span>View users and filter by role →</span></a>
+            </div>
+        </section>
+        <div id="pageMessage" class="message"></div>
+    </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

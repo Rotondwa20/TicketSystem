@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | TicketDesk</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">TD</span> TicketDesk</a>
+        <nav><a href="dashboard.html">Overview</a><a href="tickets.html">Tickets</a><a class="active"
+                                                                                       href="customers.html">Customers</a><a
+                href="users.html">Users & agents</a></nav>
+        <button class="btn ghost full logout-btn" data-logout>Log out</button>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">PEOPLE</p>
+                <h1>Customers</h1>
+                <p class="muted">Create and view customer records.</p></div>
+        </header>
+        <div class="two-column">
+            <section class="panel"><h2>Add customer</h2>
+                <form id="customerForm"><label>Full name<input name="name" required></label><label>Email<input
+                        name="email" type="email" required></label><label>Phone number<input name="phoneNumber"
+                                                                                             required></label>
+                    <div id="customerMessage" class="message"></div>
+                    <button class="btn primary" type="submit">Add customer</button>
+                </form>
+            </section>
+            <section class="panel"><h2>Find customer by email</h2>
+                <form id="customerLookup"><label>Email address<input name="email" type="email" required></label>
+                    <button class="btn secondary" type="submit">Find customer</button>
+                </form>
+                <div id="customerLookupResult" class="result-card muted">Search results will appear here.</div>
+            </section>
+        </div>
+        <section class="panel">
+            <div class="section-heading"><h2>Customer directory</h2>
+                <button class="btn secondary" id="refreshCustomers">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                    </thead>
+                    <tbody id="customerRows">
+                    <tr>
+                        <td colspan="3" class="muted">Loading customers…</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>
