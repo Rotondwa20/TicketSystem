@@ -1,6 +1,7 @@
 
 package co.za.portfolio.controller;
 
+import co.za.portfolio.domain.Customer;
 import co.za.portfolio.dto.customer.CustomerResponse;
 import co.za.portfolio.dto.customer.CreateCustomer;
 import co.za.portfolio.dto.customer.UpdateCustomer;
@@ -34,7 +35,7 @@ public class CustomerController {
 
     // FIND CUSTOMER BY EMAIL
     @GetMapping("/email/{email}")
-    public ResponseEntity<String> findCustomerByEmail(
+    public ResponseEntity<Customer> findCustomerByEmail(
             @PathVariable String email) {
 
         return ResponseEntity.ok(

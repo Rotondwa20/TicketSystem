@@ -1,29 +1,28 @@
+
 package co.za.portfolio.domain;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.UUID;
 
 @Getter
+@Setter
 @Builder
 @Entity
+@Table(name = "customer")
 @NoArgsConstructor
 @AllArgsConstructor
 public class Customer {
 
-    @Id  @GeneratedValue(strategy = GenerationType.UUID)
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID customerID;
 
-    @Setter
     private String name;
 
-    @Setter
+    @Column(unique = true)
     private String email;
 
-    @Setter
     private String phoneNumber;
-
 }

@@ -7,7 +7,9 @@ import co.za.portfolio.dto.customer.UpdateCustomer;
 import co.za.portfolio.repository.CustomerRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.UUID;
 
@@ -19,8 +21,15 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
 
-    public String findCustomerByEmail(String email) {
-        return customerRepository.findCustomerByEmail(email);
+    public Customer findCustomerByEmail(String email) {
+
+        return customerRepository.findByEmail(email.trim())
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Customer not found with email: " + email
+                        )
+                );
     }
 
 

@@ -3,6 +3,7 @@ package co.za.portfolio.controller;
 
 import co.za.portfolio.domain.UsersRoles;
 import co.za.portfolio.dto.user.CreateUserRequest;
+import co.za.portfolio.dto.user.LoginRequest;
 import co.za.portfolio.dto.user.UpdateUserRequest;
 import co.za.portfolio.dto.user.UserResponse;
 import co.za.portfolio.service.UsersService;
@@ -31,6 +32,19 @@ public class UsersController {
         UserResponse response = usersService.createUser(request);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    // LOGIN USER
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse> login(
+            @RequestBody LoginRequest request) {
+
+        UserResponse response = usersService.login(
+                request.getEmail(),
+                request.getPassword()
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     // UPDATE USER

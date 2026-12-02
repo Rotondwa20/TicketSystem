@@ -48,6 +48,24 @@ public class UsersService {
         return mapToResponse(savedUser);
     }
 
+    // LOGIN USER
+    public UserResponse login(String email, String password) {
+
+        Users user = usersRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Invalid email or password"
+                        ));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new IllegalArgumentException(
+                    "Invalid email or password"
+            );
+        }
+
+        return mapToResponse(user);
+    }
+
     // UPDATE USER
     public UserResponse updateUser(UUID userID, UpdateUserRequest request) {
 
