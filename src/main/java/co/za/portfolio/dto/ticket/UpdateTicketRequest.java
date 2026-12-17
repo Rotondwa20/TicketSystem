@@ -12,13 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class UpdateTicketRequest {
 
-    private String ticketTitle;
+
     private String ticketDescription;
-    private LocalDateTime ticketCreatedDate;
-    private LocalDateTime ticketUpdatedDate;
     private TicketStatus ticketStatus;
-    private Priority ticketPriority;
-    private Catergory ticketCategory;
-    private Customer customer;
-    private Users user;
+
 }

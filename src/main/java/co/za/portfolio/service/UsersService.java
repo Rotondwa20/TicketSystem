@@ -123,7 +123,7 @@ public class UsersService {
                 .toList();
     }
 
-    // GET USER BY EMAIL
+
     public UserResponse getUserByEmail(String email) {
 
         Users user = usersRepository.findByEmail(email)
@@ -135,7 +135,7 @@ public class UsersService {
         return mapToResponse(user);
     }
 
-    // MAP USERS ENTITY TO RESPONSE DTO
+
     private UserResponse mapToResponse(Users user) {
 
         return new UserResponse(

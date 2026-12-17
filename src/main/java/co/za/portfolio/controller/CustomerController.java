@@ -27,9 +27,7 @@ public class CustomerController {
     public ResponseEntity<CustomerResponse> createCustomer(
             @RequestBody CreateCustomer request) {
 
-        CustomerResponse response =
-                customerService.createCustomer(request);
-
+        CustomerResponse response = customerService.createCustomer(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 

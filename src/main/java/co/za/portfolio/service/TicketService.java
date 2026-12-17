@@ -4,6 +4,7 @@ package co.za.portfolio.service;
 import co.za.portfolio.domain.*;
 import co.za.portfolio.dto.ticket.CreateTicketRequest;
 import co.za.portfolio.dto.ticket.TicketResponse;
+import co.za.portfolio.dto.ticket.UpdateTicketRequest;
 import co.za.portfolio.repository.TicketRepository;
 import co.za.portfolio.repository.UsersRepository;
 
@@ -29,12 +30,12 @@ public class TicketService {
     // CREATE TICKET
     public TicketResponse createTicket(CreateTicketRequest request) {
 
-        // Find the agent assigned to the ticket
+
         Users user = userRepository.findById(request.getUserId())
                 .orElseThrow(() ->
                         new IllegalArgumentException("User not found"));
 
-        // Only agents can be assigned tickets
+
         if (user.getUserRoles() != UsersRoles.AGENT) {
             throw new IllegalArgumentException(
                     "Tickets can only be assigned to agents"
@@ -96,6 +97,44 @@ public class TicketService {
 
         return mapToResponse(ticket);
     }
+
+
+    // UPDATE TICKET
+    public TicketResponse updateTicket(
+            UUID ticketID,
+            UpdateTicketRequest request) {
+
+        // Find existing ticket
+        Ticket ticket = ticketRepository.findById(ticketID)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Ticket not found with ID: " + ticketID
+                        ));
+
+        // Update description if provided
+        if (request.getTicketDescription() != null) {
+            ticket.setTicketDescription(
+                    request.getTicketDescription()
+            );
+        }
+
+        // Update status if provided
+        if (request.getTicketStatus() != null) {
+            ticket.setTicketStatus(
+                    request.getTicketStatus()
+            );
+        }
+
+        // Automatically update the date
+        ticket.setTicketUpdatedDate(LocalDateTime.now());
+
+        // Save updated ticket
+        Ticket updatedTicket = ticketRepository.save(ticket);
+
+        // Return updated ticket response
+        return mapToResponse(updatedTicket);
+    }
+
 
     // GET ALL TICKETS ASSIGNED TO AN AGENT
     public List<TicketResponse> getTicketsByAgent(UUID userID) {
